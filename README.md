@@ -1,8 +1,8 @@
 # Building a Company Network in Cisco Packet Tracer
 
-I'm building a small company network one lesson at a time. Each Packet Tracer file captures a stage of the project, from connecting the first PCs to giving two departments access to a simulated internet.
+I'm building a small company network one lesson at a time. Each Packet Tracer file captures a stage of the project, from connecting the first PCs to automating IP assignment across VLANs.
 
-[Open the latest network · Lab 4](./LAB-4-NAT.pkt)
+[Open the latest network · Lab 5](./LAB-5-Central-DHCP.pkt)
 
 ## Progress log
 
@@ -22,6 +22,10 @@ I added an internal web server in VLAN 30. I used an extended ACL to let Account
 
 I added an ISP router and an external web server. With NAT overload, both departments shared one public IP address. I then set up DNS and opened the simulated website by name from an Accounting PC.
 
-## Next · Centralized DHCP
+### [05 · Centralizing DHCP](./LAB-5-Central-DHCP.pkt)
 
-I'll bring DHCP back into the new design. I plan to put one DHCP server in VLAN 30 and use `ip helper-address` on the router so Accounting and IT can each receive addresses from their own pool.
+I set up a DHCP server in VLAN 30 and used `ip helper-address` on the router to relay requests from Accounting and IT. All four PCs received addresses from the correct pools. I also verified that Accounting could still reach the internal web server over HTTPS while HTTP stayed blocked.
+
+## Next · Connecting a branch office
+
+I'll add a second office and configure static routes so devices at both sites can reach each other.
