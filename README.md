@@ -1,8 +1,8 @@
 # Building a Company Network in Cisco Packet Tracer
 
-I'm building a small company network one lesson at a time. Each Packet Tracer file captures a stage of the project, from connecting the first PCs to automating IP assignment across VLANs.
+I'm building a small company network one lesson at a time. Each Packet Tracer file captures a stage of the project, from connecting the first PCs to linking the Istanbul office with a branch in Ankara.
 
-[Open the latest network · Lab 5](./LAB-5-Central-DHCP.pkt)
+[Open the latest network · Lab 6](./LAB-6-Static-Routing.pkt)
 
 ## Progress log
 
@@ -26,6 +26,10 @@ I added an ISP router and an external web server. With NAT overload, both depart
 
 I set up a DHCP server in VLAN 30 and used `ip helper-address` on the router to relay requests from Accounting and IT. All four PCs received addresses from the correct pools. I also verified that Accounting could still reach the internal web server over HTTPS while HTTP stayed blocked.
 
-## Next · Connecting a branch office
+### [06 · Connecting the Ankara branch](./LAB-6-Static-Routing.pkt)
 
-I'll add a second office and configure static routes so devices at both sites can reach each other.
+I connected Ankara to Istanbul with static routes. Both branch PCs received IP addresses from Istanbul through DHCP relay. I tested the internal website from Ankara, then added a default route and extended NAT overload at headquarters. I opened the simulated external website by name and verified the address translation on the Istanbul router.
+
+## Next · Dynamic routing with OSPF
+
+I'll use OSPF so the two routers can learn each other's local networks automatically.
