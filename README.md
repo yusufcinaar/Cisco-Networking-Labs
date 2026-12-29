@@ -2,7 +2,7 @@
 
 I'm building a small company network one lesson at a time. Each Packet Tracer file captures a stage of the project, from connecting the first PCs to linking the Istanbul office with a branch in Ankara.
 
-[Open the latest network · Lab 6](./LAB-6-Static-Routing.pkt)
+[Open the latest network · Lab 7](./LAB-7-OSPF.pkt)
 
 ## Progress log
 
@@ -30,6 +30,10 @@ I set up a DHCP server in VLAN 30 and used `ip helper-address` on the router to 
 
 I connected Ankara to Istanbul with static routes. Both branch PCs received IP addresses from Istanbul through DHCP relay. I tested the internal website from Ankara, then added a default route and extended NAT overload at headquarters. I opened the simulated external website by name and verified the address translation on the Istanbul router.
 
-## Next · Dynamic routing with OSPF
+### [07 · Learning routes with OSPF](./LAB-7-OSPF.pkt)
 
-I'll use OSPF so the two routers can learn each other's local networks automatically.
+I set up OSPF in area 0 between Istanbul and Ankara and made the LAN interfaces passive. Once the routers reached FULL, I removed the static routes to each site's LANs and watched the route codes change from `S` to `O`. I kept the default routes static, tested pings in both directions and opened the simulated external website by name from Ankara.
+
+## Next · Testing a backup route
+
+I'll add a second path between the offices and test how OSPF reroutes traffic when the main link goes down.
