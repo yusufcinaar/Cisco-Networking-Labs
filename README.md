@@ -1,8 +1,8 @@
 # Building a Company Network in Cisco Packet Tracer
 
-I'm building a small company network one lesson at a time. Each Packet Tracer file captures a stage of the project, from connecting the first PCs to testing a backup route between Istanbul and Ankara via Izmir.
+I'm building a small company network one lesson at a time. Each Packet Tracer file captures a stage of the project, from connecting the first PCs to connecting offices in Istanbul, Ankara and Izmir.
 
-[Open the latest network · Lab 8](./LAB-8-Redundancy.pkt)
+[Open the latest network · Lab 9](./LAB-9-Izmir-LAN.pkt)
 
 ## Progress log
 
@@ -38,6 +38,12 @@ I set up OSPF in area 0 between Istanbul and Ankara and made the LAN interfaces 
 
 I added a backup path through Izmir. When I shut down the direct link, Ankara could reach the internal web server but lost internet access. I advertised Istanbul's default route through OSPF and configured its serial interface for inside NAT. From Ankara, `tracert` showed five hops to the simulated internet server via Izmir and four again after I restored the direct link.
 
-## Next · Connecting users in Izmir
+### [09 · Connecting users in Izmir](./LAB-9-Izmir-LAN.pkt)
 
-I plan to add a LAN in Izmir, advertise it through OSPF and use the DHCP server in Istanbul to assign IP addresses.
+I added two PCs to the Izmir LAN (`192.168.50.0/24`), advertised it through OSPF and relayed DHCP requests to Istanbul. After I added the subnet to Istanbul’s NAT access list, I could open the simulated website by name.
+
+From Izmir, `tracert` showed five hops via Ankara. When I shut down the Ankara link, traffic switched to the direct serial link to Istanbul in four hops. When I restored the link, OSPF preferred the lower-cost route via Ankara again.
+
+## Next · A guest network in Izmir
+
+I plan to put guests on a separate VLAN and test an ACL that allows internet access while keeping the company LANs private.
