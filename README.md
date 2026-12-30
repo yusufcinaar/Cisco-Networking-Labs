@@ -1,8 +1,8 @@
 # Building a Company Network in Cisco Packet Tracer
 
-I'm building a small company network one lesson at a time. Each Packet Tracer file captures a stage of the project, from connecting the first PCs to connecting offices in Istanbul, Ankara and Izmir.
+I'm building a small company network one lesson at a time. Each Packet Tracer file captures a stage of the project, from connecting the first PCs to managing access across offices in Istanbul, Ankara and Izmir.
 
-[Open the latest network · Lab 9](./LAB-9-Izmir-LAN.pkt)
+[Open the latest network · Lab 10](./LAB-10-Guest-VLAN.pkt)
 
 ## Progress log
 
@@ -44,6 +44,12 @@ I added two PCs to the Izmir LAN (`192.168.50.0/24`), advertised it through OSPF
 
 From Izmir, `tracert` showed five hops via Ankara. When I shut down the Ankara link, traffic switched to the direct serial link to Istanbul in four hops. When I restored the link, OSPF preferred the lower-cost route via Ankara again.
 
-## Next · A guest network in Izmir
+### [10 · Isolating guest traffic in Izmir](./LAB-10-Guest-VLAN.pkt)
 
-I plan to put guests on a separate VLAN and test an ACL that allows internet access while keeping the company LANs private.
+I put the guest PC on VLAN 60 (`192.168.60.0/24`) and relayed DHCP requests to Istanbul. An inbound ACL on the Izmir router blocked access to the internal web server and a router link. After I added the guest subnet to Istanbul’s NAT list, the guest PC could open the simulated public website by name.
+
+The guest PC also got a new lease with the ACL in place. Only the broadcast rule recorded DHCP traffic, so I haven’t verified unicast renewal yet.
+
+## Next · Guest Wi-Fi in Izmir
+
+I plan to connect a wireless access point to VLAN 60 and repeat the same access tests from a laptop.
